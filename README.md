@@ -19,12 +19,6 @@
 ![Django](https://img.shields.io/badge/-Django-090909?style=for-the-badge&logo=Django&logoColor=E5D3FF)
 
 ### Socials:
-[![Telegram](https://img.shields.io/badge/-Telegram-090909?style=for-the-badge&logo=telegram&logoColor=27A0D9)](https://t.me/Alexzai007best)
+[![Telegram](https://img.shields.io/badge/-Telegram-090909?style=for-the-badge&logo=telegram&logoColor=27A0D9)](https://t.me/hebub)
 
 
-
-
-
-
-![theshteves Github stats](https://github-readme-stats.vercel.app/api?username=AlexZai007&show_icons=true&count_private=true&hide=contribs)
-![Top programming languages](https://github-readme-stats.vercel.app/api/top-langs/?username=AlexZai007&layout=compact)
