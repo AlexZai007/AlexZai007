@@ -18,7 +18,7 @@ AI-driven developer and founder. I build **MCP servers** and small tools that ma
 
 <!-- STATS:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg">
-  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg?v=2026-12-09">
+  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg?v=2026-12-09" width="100%">
 </picture>
 <!-- STATS:END -->

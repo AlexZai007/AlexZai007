@@ -227,8 +227,8 @@ def update_readme(h: dict) -> None:
     block = (
         "<!-- STATS:START -->\n"
         "<picture>\n"
-        '  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg">\n'
-        '  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg" width="100%">\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg?v={TODAY}">\n'
+        f'  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg?v={TODAY}" width="100%">\n'
         "</picture>\n"
         "<!-- STATS:END -->"
     )
