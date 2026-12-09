@@ -130,90 +130,47 @@ def collect(h: dict) -> None:
 
 # ---------- aggregate ----------
 
-def day_sum(series: dict[str, dict[str, int]], start: dt.date, end: dt.date) -> int:
-    s, e = str(start), str(end)
-    return sum(v for days in series.values() for d, v in days.items() if s <= d <= e)
+def daily_total(h: dict) -> dict[str, int]:
+    """All downloads per day: npm + PyPI + every GitHub clone (raw count)."""
+    out: dict[str, int] = {}
+    for reg in ("npm", "pypi"):
+        for days in h[reg].values():
+            for d, v in days.items():
+                out[d] = out.get(d, 0) + v
+    for repo in h["github"].values():
+        for d, x in repo.get("clones", {}).items():
+            out[d] = out.get(d, 0) + x["count"]
+    return out
 
 
-def clones_series(h: dict) -> dict[str, dict[str, int]]:
-    # Daily unique cloners per repo: raw clone counts are mostly CI and own installs.
-    return {repo: {d: x["uniques"] for d, x in v.get("clones", {}).items()}
-            for repo, v in h["github"].items()}
+WINDOW = 14  # days shown on the card
 
 
-def weekly(h: dict, weeks: int):
+def cumulative(h: dict) -> list[tuple[dt.date, int]]:
+    """Running total over the last WINDOW finished days, starting from zero."""
+    days = daily_total(h)
     end = TODAY - dt.timedelta(days=1)
-    gh = clones_series(h)
-    rows = []
-    for i in range(weeks - 1, -1, -1):
-        we = end - dt.timedelta(days=7 * i)
-        ws = we - dt.timedelta(days=6)
-        rows.append({
-            "start": ws, "end": we,
-            "npm": day_sum(h["npm"], ws, we),
-            "pypi": day_sum(h["pypi"], ws, we),
-            "github": day_sum(gh, ws, we),
-        })
-    return rows
-
-
-def per_project(h: dict):
-    end = TODAY - dt.timedelta(days=1)
-    ws = end - dt.timedelta(days=6)
-    snap = h["snapshots"].get(str(TODAY), {}).get("repos", {})
-    gh = clones_series(h)
-    proj: dict[str, dict] = {}
-
-    def row(name):
-        return proj.setdefault(name, {"name": name, "links": [], "dl_week": 0, "dl_total": 0,
-                                      "clones_week": 0, "stars": 0})
-
-    for reg, label, url in (("npm", "npm", "https://www.npmjs.com/package/{}"),
-                            ("pypi", "PyPI", "https://pypi.org/project/{}/")):
-        for pkg, days in h[reg].items():
-            r = row(pkg.split("/")[-1])
-            r["links"].append(f"[{label}]({url.format(pkg)})")
-            r["dl_week"] += day_sum({pkg: days}, ws, end)
-            r["dl_total"] += sum(days.values())
-    for repo in set(gh) | set(snap):
-        r = row(repo)
-        r["repo"] = True
-        r["clones_week"] = day_sum({repo: gh.get(repo, {})}, ws, end)
-        r["stars"] = snap.get(repo, {}).get("stars", 0)
-
-    shown, hidden = [], 0
-    for r in proj.values():
-        if r["dl_total"] or r["stars"] >= 2 or r["clones_week"] >= 10:
-            shown.append(r)
-        else:
-            hidden += 1
-    shown.sort(key=lambda r: (-(r["dl_week"] + r["clones_week"]), -r["stars"], r["name"]))
-    return shown, hidden
+    d = end - dt.timedelta(days=WINDOW - 1)
+    pts, run = [], 0
+    while d <= end:
+        run += days.get(str(d), 0)
+        pts.append((d, run))
+        d += dt.timedelta(days=1)
+    return pts
 
 
 # ---------- render ----------
 
 THEMES = {
     "light": {"bg": "#ffffff", "border": "#d0d7de", "text": "#1f2328", "muted": "#656d76",
-              "grid": "#eaeef2", "npm": "#cb3837", "pypi": "#3775a9", "github": "#8250df"},
+              "grid": "#d8dee4", "line": "#1a7f37", "fill": "#2da44e"},
     "dark": {"bg": "#0d1117", "border": "#30363d", "text": "#e6edf3", "muted": "#8d96a0",
-             "grid": "#21262d", "npm": "#f0625f", "pypi": "#58a6ff", "github": "#a371f7"},
+             "grid": "#21262d", "line": "#3fb950", "fill": "#2ea043"},
 }
-SERIES = (("npm", "npm"), ("pypi", "PyPI"), ("github", "GitHub unique clones"))
 
 
 def fmt(n: int) -> str:
     return f"{n:,}"
-
-
-def nice_max(v: int) -> int:
-    if v <= 5:
-        return 5
-    mag = 10 ** (len(str(v)) - 1)
-    for m in (1, 2, 2.5, 5, 10):
-        if v <= m * mag:
-            return int(m * mag)
-    return v
 
 
 def esc(s: str) -> str:
@@ -222,99 +179,46 @@ def esc(s: str) -> str:
 
 def render(h: dict, theme: str) -> str:
     c = THEMES[theme]
-    rows = weekly(h, CONFIG.get("weeks", 12))
-    last = rows[-1]
-    prev = rows[-2] if len(rows) > 1 else None
-    week_total = last["npm"] + last["pypi"] + last["github"]
-    prev_total = (prev["npm"] + prev["pypi"] + prev["github"]) if prev else 0
-    all_dl = sum(sum(d.values()) for reg in ("npm", "pypi") for d in h[reg].values())
-    snap = h["snapshots"].get(str(TODAY), {})
-    stars, n_repos = snap.get("stars", 0), len(snap.get("repos", {}))
+    pts = cumulative(h)
+    total = pts[-1][1] if pts else 0
 
-    W, H = 840, 340
-    px, top, bottom = 56, 132, 296
-    plot_w, plot_h = W - px - 28, bottom - top
-    ymax = nice_max(max((r["npm"] + r["pypi"] + r["github"]) for r in rows) or 1)
-    n = len(rows)
-    slot = plot_w / n
-    bw = slot * 0.62
-
-    if prev_total:
-        ratio = week_total / prev_total
-        if ratio >= 3:
-            delta = f"×{ratio:.0f} vs previous week"
-        else:
-            ch = (ratio - 1) * 100
-            delta = f"{'+' if ch >= 0 else ''}{ch:.0f}% vs previous week"
-    else:
-        delta = "first week"
-
+    W, H = 840, 300
+    left, right, top, bottom = 28, W - 28, 120, 262
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-         f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">',
-         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{c["bg"]}" stroke="{c["border"]}"/>']
+         f'font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">',
+         '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+         f'<stop offset="0" stop-color="{c["fill"]}" stop-opacity="0.3"/>'
+         f'<stop offset="1" stop-color="{c["fill"]}" stop-opacity="0"/></linearGradient></defs>',
+         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+         # Download icon: tray with an arrow, drawn as vectors so it looks the same everywhere.
+         # GitHub Octicon "download-24".
+         f'<g transform="translate({left - 2},28) scale(1.7)" fill="{c["line"]}">'
+         '<path d="M4.97 11.03a.75.75 0 1 1 1.06-1.06L11 14.94V2.75a.75.75 0 0 1 1.5 0v12.19l4.97-4.97a.75.75 0 1 1 '
+         '1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25Zm-.22 9.47a.75.75 0 0 0 0 1.5h14.5a.75.75 0 0 0 0-1.5H4.75Z"/></g>',
+         f'<text x="{left + 54}" y="66" font-size="42" font-weight="600" fill="{c["text"]}">{fmt(total)}</text>',
+         f'<text x="{left}" y="96" font-size="15" fill="{c["muted"]}">downloads of my open-source tools '
+         f'in the last {WINDOW} days</text>']
 
-    # Header figures.
-    stats = [
-        (fmt(week_total), "downloads + clones, last 7 days", delta),
-        (fmt(all_dl), "npm + PyPI downloads, all time", f"{len(h['npm']) + len(h['pypi'])} packages"),
-        (fmt(stars), "GitHub stars", f"{n_repos} public repos"),
-    ]
-    for i, (big, label, sub) in enumerate(stats):
-        x = 28 + i * 270
-        o.append(f'<text x="{x}" y="52" font-size="30" font-weight="700" fill="{c["text"]}">{esc(big)}</text>')
-        o.append(f'<text x="{x}" y="74" font-size="13" fill="{c["text"]}">{esc(label)}</text>')
-        o.append(f'<text x="{x}" y="92" font-size="12" fill="{c["muted"]}">{esc(sub)}</text>')
-
-    # Legend.
-    lx = 28
-    for key, name in SERIES:
-        o.append(f'<rect x="{lx}" y="108" width="10" height="10" rx="2" fill="{c[key]}"/>')
-        o.append(f'<text x="{lx + 15}" y="117" font-size="12" fill="{c["muted"]}">{esc(name)}</text>')
-        lx += 30 + len(name) * 7.2
-    o.append(f'<text x="{W - 28}" y="117" font-size="12" text-anchor="end" fill="{c["muted"]}">'
-             f'weekly, updated {TODAY:%b %-d, %Y}</text>')
-
-    # Grid.
-    for k in range(5):
-        v = ymax * k / 4
-        y = bottom - plot_h * k / 4
-        o.append(f'<line x1="{px}" y1="{y:.1f}" x2="{W - 28}" y2="{y:.1f}" stroke="{c["grid"]}"/>')
-        o.append(f'<text x="{px - 8}" y="{y + 4:.1f}" font-size="11" text-anchor="end" fill="{c["muted"]}">'
-                 f'{fmt(int(v))}</text>')
-
-    # Stacked bars.
-    for i, r in enumerate(rows):
-        x = px + i * slot + (slot - bw) / 2
-        y = bottom
-        stack = [(k, r[k]) for k, _ in SERIES if r[k] > 0]
-        for j, (key, val) in enumerate(stack):
-            hgt = plot_h * val / ymax
-            y -= hgt
-            radius = 3 if j == len(stack) - 1 else 0
-            o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{hgt:.1f}" rx="{radius}" '
-                     f'fill="{c[key]}"><title>{esc(r["end"].strftime("%b %-d"))}: {fmt(val)}</title></rect>')
-        if i % 2 == (n - 1) % 2:
-            o.append(f'<text x="{x + bw / 2:.1f}" y="{bottom + 17}" font-size="11" text-anchor="middle" '
-                     f'fill="{c["muted"]}">{r["end"]:%b %-d}</text>')
+    if len(pts) >= 2:
+        n, vmax = len(pts) - 1, max(total, 1)
+        xy = [(left + (right - left) * i / n, bottom - (bottom - top) * v / vmax)
+              for i, (_, v) in enumerate(pts)]
+        line = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+        o.append(f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="{c["grid"]}" stroke-dasharray="3 3"/>')
+        o.append(f'<polygon points="{left},{bottom} {line} {right},{bottom}" fill="url(#g)"/>')
+        o.append(f'<polyline points="{line}" fill="none" stroke="{c["line"]}" stroke-width="2.5" '
+                 'stroke-linejoin="round" stroke-linecap="round"/>')
+        x, y = xy[-1]
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{c["line"]}" stroke="{c["bg"]}" stroke-width="2"/>')
+        # Date labels: every 3rd day, ending on the last one.
+        for i, (d, _) in enumerate(pts):
+            if (n - i) % 3 == 0 or i == n:
+                px = left + (right - left) * i / n
+                anchor = "end" if i == n else "start" if i == 0 else "middle"
+                o.append(f'<text x="{px:.1f}" y="{bottom + 20}" font-size="12" text-anchor="{anchor}" '
+                         f'fill="{c["muted"]}">{d:%b} {d.day}</text>')
     o.append("</svg>")
     return "\n".join(o)
-
-
-def render_table(h: dict) -> str:
-    user = CONFIG["user"]
-    rows, hidden = per_project(h)
-    lines = ["| Project | ★ | Downloads, 7 days | Downloads, all time | Unique clones, 7 days |",
-             "|---|--:|--:|--:|--:|"]
-    for r in rows:
-        name = (f"[{r['name']}](https://github.com/{user}/{r['name']})" if r.get("repo")
-                else r["name"])
-        links = (" · " + " · ".join(r["links"])) if r["links"] else ""
-        dash = lambda v, has: fmt(v) if has else "—"
-        lines.append(f"| {name}{links} | {r['stars'] or ''} | {dash(r['dl_week'], r['links'])} | "
-                     f"{dash(r['dl_total'], r['links'])} | {fmt(r['clones_week'])} |")
-    if hidden:
-        lines.append(f"| <sub>+ {hidden} smaller repos</sub> | | | | |")
-    return "\n".join(lines)
 
 
 def update_readme(h: dict) -> None:
@@ -324,17 +228,14 @@ def update_readme(h: dict) -> None:
         "<!-- STATS:START -->\n"
         "<picture>\n"
         '  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg">\n'
-        '  <img alt="Weekly downloads of my packages and repositories" src="stats/card-light.svg" width="100%">\n'
-        "</picture>\n\n"
-        f"{render_table(h)}\n\n"
-        "<sub>Updated daily by a GitHub Action. GitHub counts are unique cloners per day "
-        "(GitHub keeps traffic for 14 days; history is stored in <code>stats/history.json</code>).</sub>\n"
+        '  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg" width="100%">\n'
+        "</picture>\n"
         "<!-- STATS:END -->"
     )
     if "<!-- STATS:START -->" in text:
         text = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->", lambda _: block, text, flags=re.S)
     else:
-        text = text.rstrip() + "\n\n### 📈 Downloads\n\n" + block + "\n"
+        text = text.rstrip() + "\n\n" + block + "\n"
     readme.write_text(text)
 
 

@@ -1,49 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-<rect x="0.5" y="0.5" width="839" height="339" rx="10" fill="#0d1117" stroke="#30363d"/>
-<text x="28" y="52" font-size="30" font-weight="700" fill="#e6edf3">1,015</text>
-<text x="28" y="74" font-size="13" fill="#e6edf3">downloads + clones, last 7 days</text>
-<text x="28" y="92" font-size="12" fill="#8d96a0">×26 vs previous week</text>
-<text x="298" y="52" font-size="30" font-weight="700" fill="#e6edf3">1,404</text>
-<text x="298" y="74" font-size="13" fill="#e6edf3">npm + PyPI downloads, all time</text>
-<text x="298" y="92" font-size="12" fill="#8d96a0">2 packages</text>
-<text x="568" y="52" font-size="30" font-weight="700" fill="#e6edf3">17</text>
-<text x="568" y="74" font-size="13" fill="#e6edf3">GitHub stars</text>
-<text x="568" y="92" font-size="12" fill="#8d96a0">15 public repos</text>
-<rect x="28" y="108" width="10" height="10" rx="2" fill="#f0625f"/>
-<text x="43" y="117" font-size="12" fill="#8d96a0">npm</text>
-<rect x="79.6" y="108" width="10" height="10" rx="2" fill="#58a6ff"/>
-<text x="94.6" y="117" font-size="12" fill="#8d96a0">PyPI</text>
-<rect x="138.39999999999998" y="108" width="10" height="10" rx="2" fill="#a371f7"/>
-<text x="153.39999999999998" y="117" font-size="12" fill="#8d96a0">GitHub unique clones</text>
-<text x="812" y="117" font-size="12" text-anchor="end" fill="#8d96a0">weekly, updated Dec 9, 2026</text>
-<line x1="56" y1="296.0" x2="812" y2="296.0" stroke="#21262d"/>
-<text x="48" y="300.0" font-size="11" text-anchor="end" fill="#8d96a0">0</text>
-<line x1="56" y1="255.0" x2="812" y2="255.0" stroke="#21262d"/>
-<text x="48" y="259.0" font-size="11" text-anchor="end" fill="#8d96a0">500</text>
-<line x1="56" y1="214.0" x2="812" y2="214.0" stroke="#21262d"/>
-<text x="48" y="218.0" font-size="11" text-anchor="end" fill="#8d96a0">1,000</text>
-<line x1="56" y1="173.0" x2="812" y2="173.0" stroke="#21262d"/>
-<text x="48" y="177.0" font-size="11" text-anchor="end" fill="#8d96a0">1,500</text>
-<line x1="56" y1="132.0" x2="812" y2="132.0" stroke="#21262d"/>
-<text x="48" y="136.0" font-size="11" text-anchor="end" fill="#8d96a0">2,000</text>
-<rect x="68.0" y="293.7" width="39.1" height="2.3" rx="3" fill="#f0625f"><title>Sep 22: 28</title></rect>
-<rect x="131.0" y="294.1" width="39.1" height="1.9" rx="3" fill="#f0625f"><title>Sep 29: 23</title></rect>
-<text x="150.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Sep 29</text>
-<rect x="194.0" y="294.9" width="39.1" height="1.1" rx="3" fill="#f0625f"><title>Oct 6: 13</title></rect>
-<rect x="257.0" y="294.0" width="39.1" height="2.0" rx="3" fill="#f0625f"><title>Oct 13: 24</title></rect>
-<text x="276.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Oct 13</text>
-<rect x="320.0" y="294.9" width="39.1" height="1.1" rx="3" fill="#f0625f"><title>Oct 20: 14</title></rect>
-<rect x="383.0" y="294.1" width="39.1" height="1.9" rx="3" fill="#f0625f"><title>Oct 27: 23</title></rect>
-<text x="402.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Oct 27</text>
-<rect x="446.0" y="294.4" width="39.1" height="1.6" rx="3" fill="#f0625f"><title>Nov 3: 20</title></rect>
-<rect x="509.0" y="292.7" width="39.1" height="3.3" rx="3" fill="#f0625f"><title>Nov 10: 40</title></rect>
-<text x="528.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Nov 10</text>
-<rect x="572.0" y="294.4" width="39.1" height="1.6" rx="3" fill="#f0625f"><title>Nov 17: 19</title></rect>
-<rect x="635.0" y="293.2" width="39.1" height="2.8" rx="3" fill="#f0625f"><title>Nov 24: 34</title></rect>
-<text x="654.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Nov 24</text>
-<rect x="698.0" y="294.3" width="39.1" height="1.7" rx="0" fill="#f0625f"><title>Dec 1: 21</title></rect>
-<rect x="698.0" y="292.8" width="39.1" height="1.5" rx="3" fill="#a371f7"><title>Dec 1: 18</title></rect>
-<rect x="761.0" y="235.2" width="39.1" height="60.8" rx="0" fill="#f0625f"><title>Dec 8: 742</title></rect>
-<rect x="761.0" y="212.8" width="39.1" height="22.4" rx="3" fill="#a371f7"><title>Dec 8: 273</title></rect>
-<text x="780.5" y="313" font-size="11" text-anchor="middle" fill="#8d96a0">Dec 8</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ea043" stop-opacity="0.3"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="839" height="299" rx="6" fill="#0d1117" stroke="#30363d"/>
+<g transform="translate(26,28) scale(1.7)" fill="#3fb950"><path d="M4.97 11.03a.75.75 0 1 1 1.06-1.06L11 14.94V2.75a.75.75 0 0 1 1.5 0v12.19l4.97-4.97a.75.75 0 1 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25Zm-.22 9.47a.75.75 0 0 0 0 1.5h14.5a.75.75 0 0 0 0-1.5H4.75Z"/></g>
+<text x="82" y="66" font-size="42" font-weight="600" fill="#e6edf3">1,562</text>
+<text x="28" y="96" font-size="15" fill="#8d96a0">downloads of my open-source tools in the last 14 days</text>
+<line x1="28" y1="262" x2="812" y2="262" stroke="#21262d" stroke-dasharray="3 3"/>
+<polygon points="28,262 28.0,261.3 88.3,260.9 148.6,260.5 208.9,260.1 269.2,259.5 329.5,258.7 389.8,258.3 450.2,257.8 510.5,254.5 570.8,195.8 631.1,165.5 691.4,136.9 751.7,126.8 812.0,120.0 812,262" fill="url(#g)"/>
+<polyline points="28.0,261.3 88.3,260.9 148.6,260.5 208.9,260.1 269.2,259.5 329.5,258.7 389.8,258.3 450.2,257.8 510.5,254.5 570.8,195.8 631.1,165.5 691.4,136.9 751.7,126.8 812.0,120.0" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="812.0" cy="120.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+<text x="88.3" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 26</text>
+<text x="269.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 29</text>
+<text x="450.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 2</text>
+<text x="631.1" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 5</text>
+<text x="812.0" y="282" font-size="12" text-anchor="end" fill="#8d96a0">Dec 8</text>
 </svg>
