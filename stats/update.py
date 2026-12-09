@@ -222,13 +222,14 @@ def render(h: dict, theme: str) -> str:
 
 
 def update_readme(h: dict) -> None:
+    RUN = os.environ.get("GITHUB_RUN_NUMBER", "local")
     readme = REPO / "README.md"
     text = readme.read_text()
     block = (
         "<!-- STATS:START -->\n"
         "<picture>\n"
-        f'  <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg?v={TODAY}">\n'
-        f'  <img alt="Downloads of my open-source tools in the last 14 days" src="stats/card-light.svg?v={TODAY}" width="100%">\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/{CONFIG['user']}/{CONFIG['user']}/main/stats/card-dark.svg?v={TODAY}-{RUN}">\n'
+        f'  <img alt="Downloads of my open-source tools in the last 14 days" src="https://raw.githubusercontent.com/{CONFIG['user']}/{CONFIG['user']}/main/stats/card-light.svg?v={TODAY}-{RUN}" width="100%">\n'
         "</picture>\n"
         "<!-- STATS:END -->"
     )
