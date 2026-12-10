@@ -2257,7 +2257,7 @@
    "2026-10-11": 6,
    "2026-10-12": 3,
    "2026-10-13": 4,
-   "2026-10-14": 0,
+   "2026-10-14": 3,
    "2026-10-15": 1,
    "2026-10-16": 4,
    "2026-10-17": 1,
@@ -2312,7 +2312,8 @@
    "2026-12-05": 47,
    "2026-12-06": 27,
    "2026-12-07": 38,
-   "2026-12-08": 12
+   "2026-12-08": 12,
+   "2026-12-09": 12
   },
   "safari-background-mcp": {
    "2025-06-17": 0,
@@ -2854,12 +2855,79 @@
    "2026-12-05": 39,
    "2026-12-06": 12,
    "2026-12-07": 28,
-   "2026-12-08": 3
+   "2026-12-08": 3,
+   "2026-12-09": 6
   }
  },
  "pypi": {},
  "snapshots": {
   "2026-12-09": {
+   "release_downloads": 4,
+   "repos": {
+    "AnsweringMachineTelegram": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "ChatGPT-TelegramBot": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "Discriminant": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "Ghunt-node": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "MaoMe": {
+     "release_downloads": 0,
+     "stars": 2
+    },
+    "MaoMe-server": {
+     "release_downloads": 0,
+     "stars": 1
+    },
+    "Proton-CORE": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "ProxyParser": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "RustTelegramBot": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "SumSung": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "figma-unlimited-mcp": {
+     "release_downloads": 0,
+     "stars": 9
+    },
+    "pi_security": {
+     "release_downloads": 0,
+     "stars": 0
+    },
+    "safari-background-mcp": {
+     "release_downloads": 0,
+     "stars": 2
+    },
+    "selfmcp": {
+     "release_downloads": 4,
+     "stars": 2
+    },
+    "vocabulary-maker": {
+     "release_downloads": 0,
+     "stars": 1
+    }
+   },
+   "stars": 17
+  },
+  "2026-12-10": {
    "release_downloads": 4,
    "repos": {
     "AnsweringMachineTelegram": {

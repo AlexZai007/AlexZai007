@@ -2,15 +2,15 @@
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ea043" stop-opacity="0.3"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="839" height="299" rx="6" fill="#0d1117" stroke="#30363d"/>
 <g transform="translate(26,28) scale(1.7)" fill="#3fb950"><path d="M4.97 11.03a.75.75 0 1 1 1.06-1.06L11 14.94V2.75a.75.75 0 0 1 1.5 0v12.19l4.97-4.97a.75.75 0 1 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25Zm-.22 9.47a.75.75 0 0 0 0 1.5h14.5a.75.75 0 0 0 0-1.5H4.75Z"/></g>
-<text x="82" y="66" font-size="42" font-weight="600" fill="#e6edf3">1,562</text>
+<text x="82" y="66" font-size="42" font-weight="600" fill="#e6edf3">1,572</text>
 <text x="28" y="96" font-size="15" fill="#8d96a0">downloads of my open-source tools in the last 14 days</text>
 <line x1="28" y1="262" x2="812" y2="262" stroke="#21262d" stroke-dasharray="3 3"/>
-<polygon points="28,262 28.0,261.3 88.3,260.9 148.6,260.5 208.9,260.1 269.2,259.5 329.5,258.7 389.8,258.3 450.2,257.8 510.5,254.5 570.8,195.8 631.1,165.5 691.4,136.9 751.7,126.8 812.0,120.0 812,262" fill="url(#g)"/>
-<polyline points="28.0,261.3 88.3,260.9 148.6,260.5 208.9,260.1 269.2,259.5 329.5,258.7 389.8,258.3 450.2,257.8 510.5,254.5 570.8,195.8 631.1,165.5 691.4,136.9 751.7,126.8 812.0,120.0" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="28,262 28.0,261.6 88.3,261.3 148.6,260.8 208.9,260.2 269.2,259.5 329.5,259.0 389.8,258.6 450.2,255.3 510.5,197.0 570.8,166.8 631.1,138.4 691.4,128.4 751.7,121.6 812.0,120.0 812,262" fill="url(#g)"/>
+<polyline points="28.0,261.6 88.3,261.3 148.6,260.8 208.9,260.2 269.2,259.5 329.5,259.0 389.8,258.6 450.2,255.3 510.5,197.0 570.8,166.8 631.1,138.4 691.4,128.4 751.7,121.6 812.0,120.0" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="812.0" cy="120.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
-<text x="88.3" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 26</text>
-<text x="269.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 29</text>
-<text x="450.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 2</text>
-<text x="631.1" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 5</text>
-<text x="812.0" y="282" font-size="12" text-anchor="end" fill="#8d96a0">Dec 8</text>
+<text x="88.3" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 27</text>
+<text x="269.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Nov 30</text>
+<text x="450.2" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 3</text>
+<text x="631.1" y="282" font-size="12" text-anchor="middle" fill="#8d96a0">Dec 6</text>
+<text x="812.0" y="282" font-size="12" text-anchor="end" fill="#8d96a0">Dec 9</text>
 </svg>
